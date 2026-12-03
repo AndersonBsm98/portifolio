@@ -19,6 +19,12 @@ Hoje (feature 006) a IA recebe o vídeo, o contexto cadastrado do projeto e o di
 
 **Fora do escopo**: upload, telas e componentes, fluxo de revisão, edição e aprovação, voz e reprodução sincronizada, provedor de IA, plano gratuito, formato dos trechos, autenticação e página pública. Tudo isso continua como está.
 
+## Clarifications
+
+### Session 2026-12-02
+
+- Q: Para quem é a narração e qual o papel do direcionamento? → A: Não é para leigos. É uma explicação do funcionamento do app para quem quiser entendê-lo; o campo de comentários para a IA reforça como o proprietário quer a narração.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Narração que explica o que o vídeo mostra (Priority: P1) 🎯 MVP
@@ -41,7 +47,7 @@ O proprietário gera a narração de um projeto que já tem vídeo. A IA analisa
 
 ### User Story 2 - O direcionamento conduz a explicação (Priority: P1)
 
-Junto com o vídeo, o proprietário escreve um direcionamento no campo que já existe (por exemplo, "foque no pipeline de dados, fale para recrutadores e não comente a tela de login"). A IA segue esse direcionamento ao decidir foco, público, tom, profundidade, vocabulário e o que destacar ou omitir.
+Junto com o vídeo, o proprietário escreve um direcionamento no campo que já existe (por exemplo, "foque nas regras de negócio e na arquitetura, com menos trechos, e não comente a tela de login"). A IA segue esse direcionamento ao decidir foco, público, tom, profundidade, vocabulário e o que destacar ou omitir.
 
 **Why this priority**: é a segunda parte explícita do pedido e o controle que o proprietário tem sobre o resultado.
 
@@ -154,7 +160,7 @@ O proprietário revisa a narração sem precisar caçar invenções. O que a IA 
 - "O prompt que eu enviar junto" é o campo de direcionamento existente em cada projeto. Nenhum campo novo é criado.
 - "Explicativo" significa explicar o que é apresentado e por quê, mantendo a regra da constituição de não narrar cliques. Nenhuma emenda é necessária.
 - A análise do vídeo é interna à geração. Ela não é exibida nem editada em separado; o proprietário revisa apenas a narração.
-- O tom padrão, sem direcionamento, é profissional e acessível para quem avalia um portfólio de tecnologia.
+- O público padrão é quem quer entender como o aplicativo funciona. O tom é profissional e claro, sem simplificação para leigos (esclarecido pelo proprietário em 2026-12-02).
 - O provedor e o modelo gratuitos da feature 006 são mantidos. Se a qualidade deles não bastar, trocar de modelo é decisão à parte.
 - Como a saída da IA varia, os critérios de qualidade são medidos por avaliação humana em vídeo real; verificações automáticas cobrem formato e regras.
 - A validação usa o vídeo de projeto já disponível no backend. Vídeos adicionais podem ser incluídos pelo proprietário.

@@ -6,7 +6,7 @@ Comandos em `D:\portifolio\backend`, no PowerShell. Detalhes: [contrato](./contr
 
 - `.env` com chave do Gemini, `GEMINI_FREE_TIER_CONFIRMED=true`, `GEMINI_VIDEO_UPLOAD_AUTHORIZED=true` e, de preferência, `GEMINI_MODEL=gemini-3.5-flash-lite`.
 - Docker e banco ligados para o script, o estúdio e a suíte completa.
-- Dois direcionamentos bem diferentes em `specs/008-video-explainer-narration/validation/`: `direcionamento-b.txt` (por exemplo, recrutador, foco em valor) e `direcionamento-c.txt` (por exemplo, técnico, omitir o login).
+- Dois direcionamentos bem diferentes em `specs/008-video-explainer-narration/validation/`: `direcionamento-b.txt` (o do projeto: arquitetura e decisões) e `direcionamento-c.txt` (por exemplo, fluxo de uso passo a passo, omitindo o login), ambos para quem quer entender o app, não para leigos.
 - Lista das telas principais do vídeo, feita **antes** de ver os resultados (SC-002).
 
 ## 1. Linha de base (antes de mudar o prompt; 3 gerações)

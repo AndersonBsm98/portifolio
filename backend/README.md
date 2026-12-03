@@ -95,6 +95,7 @@ docker run -d --name nocturne-test-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_
 pytest                                        # suíte padrão (Gemini e TTS falsos, sem rede)
 pytest tests/live -m gemini_live -s           # chamada real ao Gemini (manual; usa a cota gratuita)
 python scripts/narration_ab.py --help         # comparação A/B com e sem direcionamento (manual)
+python -m scripts.narration_compare --help    # feature 008: prompt gemini-v2, 3 condições às cegas (manual)
 ```
 
 O banco de testes padrão é `postgresql+psycopg://postgres:postgres@localhost:55432/nocturne_test`

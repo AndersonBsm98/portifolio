@@ -150,3 +150,20 @@ def test_extract_json_variants():
 def test_fmt_clock():
     assert n.fmt_clock(41.57) == "00:41.6"
     assert n.fmt_clock(75) == "01:15.0"
+
+
+# ---------------------------------------------------------------- cenas (feature 008)
+
+def test_schema_asks_scenes_first():
+    assert next(iter(n.NARRATION_SCHEMA["properties"])) == "scenes"
+    assert "scenes" in n.NARRATION_SCHEMA["required"]
+
+
+@pytest.mark.parametrize("scenes", [
+    [{"start": "00:00", "end": "00:08", "shows": "Painel de ocupação"}], [], None, "texto", [{"start": "xx"}],
+])
+def test_scenes_never_block_and_are_discarded(scenes):
+    raw = _raw(scenes=scenes)
+    status, checks = n.validate_all(raw, REAL, "STOP")
+    assert status == "passed", checks
+    assert "scenes" not in n.to_document(raw, REAL, "gemini-3.5-flash-lite", None)

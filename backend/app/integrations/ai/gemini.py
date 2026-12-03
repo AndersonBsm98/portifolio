@@ -39,7 +39,10 @@ RETRYABLE_HTTP = {500, 503, 504}
 RETRY_CODES = {"CONNECTION_FAILED", "SERVER_ERROR"}
 MAX_RETRY_DELAY_S = 30.0
 DEFAULT_RETRY_WAIT_S = 5.0
-MAX_OUTPUT_TOKENS = 8192
+MAX_OUTPUT_TOKENS = 32768  # inclui o raciocínio e as cenas
+# Ajustes de percepção (feature 008): só no modelo em que foram conferidos na documentação.
+TUNED_MODEL = "gemini-3.5-flash-lite"
+HIGH_DETAIL_MAX_SECONDS = 300.0
 
 logger = logging.getLogger("nocturne.gemini")
 
@@ -206,12 +209,16 @@ class GeminiClient:
 
     # -------------------------------------------------------------- geração
     def generate(self, contents, config) -> Generation:
-        """Gera com o modelo atual; em MODEL_UNAVAILABLE troca UMA vez para outro modelo gratuito."""
+        """Gera com o modelo atual; em MODEL_UNAVAILABLE troca UMA vez para outro modelo gratuito.
+
+        `config` é a configuração ou uma função modelo → configuração, refeita a cada troca.
+        """
         while True:
             model = self.model
+            current = config(model) if callable(config) else config
             try:
                 response = self._call("generation", lambda: self.client.models.generate_content(
-                    model=model, contents=contents, config=config), model=model)
+                    model=model, contents=contents, config=current), model=model)
             except GeminiError as error:
                 substitute = next_free_model(model) if error.code == "MODEL_UNAVAILABLE" else None
                 if substitute and not self.switched:
@@ -299,14 +306,20 @@ class GeminiClient:
 
 # ------------------------------------------------------------------ narrador
 
-def generation_config():
+def generation_config(model: str, duration: float):
     from google.genai import types
 
+    tuning: dict[str, Any] = {}
+    if model == TUNED_MODEL:
+        tuning["thinking_config"] = types.ThinkingConfig(thinking_level=types.ThinkingLevel.MEDIUM)
+        if duration <= HIGH_DETAIL_MAX_SECONDS:
+            tuning["media_resolution"] = types.MediaResolution.MEDIA_RESOLUTION_HIGH
     return types.GenerateContentConfig(
         system_instruction=prompts.NARRATION_SYSTEM_PROMPT,
         response_mime_type="application/json",
         response_json_schema=narration.NARRATION_SCHEMA,
         max_output_tokens=MAX_OUTPUT_TOKENS,
+        **tuning,
     )
 
 
@@ -336,7 +349,7 @@ class GeminiNarrator(Narrator):
             with client.remote_video(video_path, f"nocturne-{project_id.hex[:8]}", remote, on_stage) as active:
                 on_stage("generating")
                 generation = client.generate([active, *prompts.build_contents(context, real_duration)],
-                                             generation_config())
+                                             lambda model: generation_config(model, real_duration))
         except GeminiError as exc:
             raise NarrationFailed(exc.code, exc.detail) from None
         on_stage("validating_response")

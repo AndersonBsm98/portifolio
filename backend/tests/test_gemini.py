@@ -9,7 +9,7 @@ import pytest
 from google.genai import errors
 from pydantic import SecretStr
 
-from app.integrations.ai import prompts
+from app.integrations.ai import gemini, prompts
 from app.integrations.ai.base import (
     NarrationFailed,
     NarratorNotConfigured,
@@ -320,3 +320,46 @@ def test_failure_detail_never_contains_key(tmp_path):
     with pytest.raises(NarrationFailed) as info:
         make_narrator(fake).narrate(tmp_path / "v.mp4", context(), PROJECT_ID, lambda s: None)
     assert SECRET not in (info.value.detail or "") and SECRET not in str(info.value)
+
+
+# ------------------------------------------------------------------ configuração por modelo (feature 008)
+
+@pytest.mark.parametrize("duration,high", [(41.57, True), (300.0, True), (300.1, False)])
+def test_tuned_model_config(duration, high):
+    config = gemini.generation_config("gemini-3.5-flash-lite", duration)
+    assert config.thinking_config.thinking_level.value == "MEDIUM"
+    assert (config.media_resolution is not None) is high
+    if high:
+        assert config.media_resolution.value == "MEDIA_RESOLUTION_HIGH"
+    assert config.max_output_tokens == 32768
+
+
+@pytest.mark.parametrize("model", ["gemini-3.1-flash-lite", "gemini-2.5-flash-lite"])
+def test_other_models_are_not_tuned(model):
+    config = gemini.generation_config(model, 41.57)
+    assert config.thinking_config is None and config.media_resolution is None
+
+
+def test_switched_model_gets_its_own_config(tmp_path):
+    fake = FakeGenaiClient(gen=[api_error(404, "model not found"), response()])
+    narrator = gemini.GeminiNarrator(make_settings(),
+                                     client_factory=lambda: make_client(fake)[0])
+    narrator.narrate(tmp_path / "v.mp4", context(), PROJECT_ID, lambda s: None)
+    first, second = fake.models.calls
+    assert first["config"].thinking_config is not None
+    assert second["model"] != first["model"] and second["config"].thinking_config is None
+
+
+def test_generate_accepts_plain_config():
+    client, fake, _ = make_client()
+    plain = object()
+    client.generate(["x"], plain)
+    assert fake.models.calls[0]["config"] is plain
+
+
+def test_scenes_never_reach_logs_or_document(tmp_path, caplog):
+    raw = {"scenes": [{"start": "00:00", "end": "00:10", "shows": "cena-sigilosa"}], **json.loads(NARRATION_JSON)}
+    fake = FakeGenaiClient(gen=[response(text=json.dumps(raw))])
+    with caplog.at_level("DEBUG"):
+        result = make_narrator(fake).narrate(tmp_path / "v.mp4", context(), PROJECT_ID, lambda s: None)
+    assert "cena-sigilosa" not in caplog.text and "cena-sigilosa" not in json.dumps(result.document)

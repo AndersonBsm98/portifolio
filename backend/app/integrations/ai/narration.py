@@ -32,8 +32,23 @@ TIME_RULES = {"timestamp_format", "start_before_end", "chronological", "no_overl
 
 NARRATION_SCHEMA = {
     "type": "object",
-    "required": ["duration_seconds", "language", "segments"],
+    "required": ["scenes", "duration_seconds", "language", "segments"],
     "properties": {
+        # Análise transitória (feature 008): vem antes dos trechos e nunca é salva nem registrada em log.
+        "scenes": {
+            "type": "array",
+            "description": "Análise do vídeo, cena a cena e em ordem, feita antes de escrever os trechos.",
+            "items": {
+                "type": "object",
+                "required": ["start", "end", "shows"],
+                "properties": {
+                    "start": {"type": "string", "pattern": r"^\d{2}:\d{2}$"},
+                    "end": {"type": "string", "pattern": r"^\d{2}:\d{2}$"},
+                    "shows": {"type": "string", "description": "O que está visível, sem credenciais nem dados "
+                                                               "pessoais."},
+                },
+            },
+        },
         "duration_seconds": {"type": "number"},
         "language": {"type": "string"},
         "segments": {
@@ -115,10 +130,12 @@ def format_instruction(real_duration: float) -> str:
         f"- Duração real do vídeo: {real_duration:.2f} segundos.",
         f"- Use timestamps no formato MM:SS entre 00:00 e {fmt_mmss(real_duration)}; segmentos em ordem "
         "cronológica, sem sobreposição, cada um com início menor que o fim.",
-        "- Velocidade de referência: 120 a 150 palavras por minuto (cerca de 2 a 2,5 palavras por segundo do "
-        "segmento). Nunca ultrapasse 3 palavras por segundo.",
+        "- Preencha scenes (a análise do vídeo) antes de segments (a narração).",
+        "- Use no máximo 2,5 palavras por segundo do segmento: 4 s → 10 palavras; 6 s → 15; 10 s → 25.",
+        "- Quando o vídeo permitir, cada segmento dura pelo menos 4 s; junte cenas rápidas em um só.",
         "- Escreva em português do Brasil (language = \"pt-BR\").",
-        '- Responda somente com este JSON: {"duration_seconds": <número>, "language": "pt-BR", '
+        '- Responda somente com este JSON: {"scenes": [{"start": "MM:SS", "end": "MM:SS", '
+        '"shows": "..."}], "duration_seconds": <número>, "language": "pt-BR", '
         '"segments": [{"start": "MM:SS", "end": "MM:SS", "text": "..."}]}',
     ])
 
