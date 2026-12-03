@@ -1,0 +1,22 @@
+/* Monograma "AM" do protótipo (.logo, .logo__am, .logo__bar). */
+.logo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 20px;
+}
+.logo__am {
+  font: 600 44px/1 var(--font-sans);
+  letter-spacing: -0.06em;
+  font-style: italic;
+  color: var(--ink);
+}
+.logo__am.sm {
+  font-size: 24px;
+}
+.logo__bar {
+  width: 40px;
+  height: 3px;
+  border-radius: var(--radius-bar);
+  background: var(--accent);
+}

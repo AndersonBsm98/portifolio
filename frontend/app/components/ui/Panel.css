@@ -1,0 +1,26 @@
+/* .panel, .col e .sq do protótipo. */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sq {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.sq--sm {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+}

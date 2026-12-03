@@ -1,0 +1,38 @@
+/* Pendências de publicação (FR-034): borda de perigo, itens com link para o campo. */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+  border-color: var(--danger);
+}
+.checklist:focus {
+  outline: none;
+}
+.checklist__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.checklist__head .section-title.sm {
+  margin-bottom: 0;
+}
+.checklist__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.checklist__list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.checklist__ic {
+  color: var(--danger);
+  flex-shrink: 0;
+}
+.checklist__list .seclink {
+  margin-left: auto;
+}

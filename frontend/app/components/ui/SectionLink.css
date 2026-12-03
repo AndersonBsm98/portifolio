@@ -1,0 +1,28 @@
+/* .seclink e .back do protótipo. */
+.seclink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-text);
+  font: 400 15px/20px var(--font-sans);
+}
+.seclink .ic {
+  transition: transform 0.15s;
+}
+.seclink:hover .ic {
+  transform: translateX(3px);
+}
+.back {
+  margin-bottom: 20px;
+}
+.back:hover .ic {
+  transform: translateX(-3px);
+}
+/* derivada: .seclink também como <button> (ações que não navegam). */
+button.seclink {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}

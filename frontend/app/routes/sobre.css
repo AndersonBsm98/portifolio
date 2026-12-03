@@ -1,0 +1,30 @@
+/* .about do protótipo (também usado no Contato). */
+.about {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 40px;
+}
+.about__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.about__photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-photo-ring);
+  margin-bottom: 18px;
+}
+.about__summary {
+  margin-top: 12px;
+}
+@media (max-width: 1024px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}

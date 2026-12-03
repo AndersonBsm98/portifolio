@@ -1,0 +1,66 @@
+/*
+ * Blocos "Experiência profissional" e "Formação". Mesmo ritmo da Home:
+ * 40px abaixo do cabeçalho da página; entre blocos, o mesmo que `.div`
+ * (40px + filete + 32px); 24px entre o section-title e a lista (como `.comp`).
+ */
+.xp {
+  margin-top: 40px;
+}
+.xp + .xp {
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+/* .tl (timeline) do protótipo. */
+.tl {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 24px;
+  padding-left: 28px;
+  max-width: 720px;
+}
+.tl::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--border-card);
+}
+.tl li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tl__dot {
+  position: absolute;
+  left: -28px;
+  top: 3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--border-strong);
+}
+.tl .is-cur .tl__dot {
+  background: var(--accent);
+  border-color: var(--accent-text);
+}
+.tl__title {
+  font: 600 17px/24px var(--font-sans);
+}
+/* derivada: título com o botão de excluir do proprietário */
+.tl__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tl__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

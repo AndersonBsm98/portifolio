@@ -1,0 +1,142 @@
+/* .narr, .narr__head, .aitag e .nfoot do protótipo. */
+.narr {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.narr__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.aitag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--spark);
+  color: var(--on-spark);
+  font: 600 13px/18px var(--font-sans);
+}
+.aitag .ic {
+  fill: currentColor;
+}
+.nfoot {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Narração segmentada (feature 006): .seglist, .segtext e .segedit — só tokens. */
+.segments {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.seglist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.seglist__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border-left: 2px solid transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.seglist__item.is-active {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+}
+.seglist__time {
+  color: var(--ink-subtle);
+  font-size: 12px;
+}
+.seglist__text {
+  margin: 0;
+}
+.seglist__warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--warning);
+}
+.segtext {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.segtext p {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seglist__item {
+    transition: none;
+  }
+}
+
+.segedit {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.segedit__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.segedit__row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "n n"
+    "times text";
+  gap: 8px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.segedit__n {
+  grid-area: n;
+}
+.segedit__times {
+  grid-area: times;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.segedit__text {
+  grid-area: text;
+}
+.segedit__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+@media (max-width: 860px) {
+  .segedit__row {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "n"
+      "times"
+      "text";
+  }
+}

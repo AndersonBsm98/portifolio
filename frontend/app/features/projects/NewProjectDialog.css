@@ -1,0 +1,9 @@
+/* Diálogo "Novo projeto" (derivado do login): um pouco mais largo e com rolagem interna. */
+.newproj {
+  margin-top: 20px;
+}
+.dialog:has(.newproj) {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}

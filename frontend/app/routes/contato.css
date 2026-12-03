@@ -1,0 +1,10 @@
+/* Painel "Canais" do protótipo, sozinho (sem o formulário, DV-08). */
+.contact {
+  max-width: 520px;
+  margin-top: 40px;
+}
+.contact__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

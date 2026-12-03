@@ -1,0 +1,19 @@
+/* .mbar do protótipo: só aparece até 860 px. */
+.mbar {
+  display: none;
+}
+@media (max-width: 860px) {
+  .mbar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 56px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    background: var(--bg-mbar);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+}

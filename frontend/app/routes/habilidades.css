@@ -1,0 +1,7 @@
+/* .skills do protótipo (min() evita rolagem horizontal abaixo de 300 px de coluna). */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}

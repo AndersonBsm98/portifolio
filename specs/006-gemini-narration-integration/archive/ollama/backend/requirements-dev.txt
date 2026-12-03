@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8.3
+# POC 005 (experimental) — SDK oficial do Gemini; fora da aplicação
+google-genai>=3.6,<4

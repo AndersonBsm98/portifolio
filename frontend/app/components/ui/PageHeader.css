@@ -1,0 +1,34 @@
+/* .phead e .phead__row do protótipo (padrão head(over,title,lead,extra)). */
+.phead {
+  margin-bottom: 8px;
+}
+.phead .page-title {
+  margin-top: 16px;
+}
+.phead__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.phead__row .page-title {
+  margin-top: 16px;
+}
+.phead__row .badge {
+  margin-top: 16px;
+}
+.phead .lead {
+  margin-top: 16px;
+}
+/* derivada: barra de ações do proprietário, à direita do título */
+.phead__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  margin-left: auto;
+}
+.phead__badges {
+  display: contents;
+}

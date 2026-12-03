@@ -1,0 +1,58 @@
+/* Estados do painel "Narração IA" no estúdio. */
+.onarr__line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mdedit__notice .onarr__line + .onarr__line {
+  margin-top: 4px;
+}
+.mdedit__notice {
+  display: flex;
+  flex-direction: column;
+}
+.onarr__error {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.onarr__previous {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.onarr__start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.onarr__segments {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.onarr__segmeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.audioblock__busy,
+.audioblock__note {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.audioblock__warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--warning);
+}
+.audioblock__player {
+  flex: 1 1 100%;
+}

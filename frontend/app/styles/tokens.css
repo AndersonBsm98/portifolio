@@ -1,0 +1,50 @@
+/*
+ * Tokens do Nocturne (Constituição, Princípio II). ÚNICA fonte de cor, raio, sombra e fonte.
+ * O primeiro bloco é o :root do protótipo (frontendRef/nocturne-prototipo-v2.html), sem mudar
+ * nenhum valor. O segundo bloco transforma em tokens os literais que o protótipo usa fora do :root.
+ */
+:root {
+  /* — :root do protótipo — */
+  --bg-sidebar: #0a0b10;
+  --bg: #0e0f14;
+  --surface: #13131b;
+  --surface-raised: #1b1b24;
+  --surface-overlay: #23232e;
+  --border: #24252a;
+  --border-card: #2e2e36;
+  --border-strong: #5c5c6b;
+  --ink: #f5f5f7;
+  --ink-muted: #b4b4bd;
+  --ink-subtle: #7f7f8a;
+  --accent: #7b49ea;
+  --accent-hover: #6a38d8;
+  --on-accent: #fff;
+  --accent-text: #9b7bff;
+  --accent-active: #2a1d52;
+  --accent-soft: #7b49ea24;
+  --focus: #b9a1ff;
+  --spark: #f5c451;
+  --on-spark: #1a1305;
+  --spark-soft: #f5c4511f;
+  --success: #4fd1b5;
+  --warning: #f2a65a;
+  --danger: #ff7b72;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card-hover: 0 12px 32px -16px #000000cc;
+  --shadow-glow: 0 8px 28px -10px #7b49eacc;
+  --font-sans: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+
+  /* — literais do protótipo fora do :root, agora tokens — */
+  --bg-glass: #0e0f14b3; /* .glass */
+  --bg-pill: #0e0f14cc; /* .userpill */
+  --veil: #000000b3; /* .veil e .side aberta (≤860px) */
+  --bg-mbar: #0a0b10f2; /* .mbar (≤860px) */
+  --accent-border: #7b49ea66; /* .chip--btn.is-on */
+  --radius-pill: 999px; /* .userpill, .badge, .progress, .toast */
+  --radius-bar: 2px; /* .hero-bar, .logo__bar, .wave i */
+  --radius-bar-top: 3px; /* .frame__bars i (cantos superiores) */
+  --shadow-photo-ring: 0 0 0 4px var(--surface), 0 0 0 6px var(--accent); /* .about__photo */
+}

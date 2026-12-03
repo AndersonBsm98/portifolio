@@ -1,0 +1,46 @@
+{
+  "name": "nocturne-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "npm run check:tokens && npm run check:content",
+    "build": "tsc --noEmit && vite build && node scripts/build-sitemap.mjs && node scripts/check-tokens.mjs --dist",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "playwright test tests/e2e --project=chromium --project=firefox --project=webkit",
+    "test:e2e:real": "playwright test --project=real",
+    "test:contract": "playwright test tests/contract --project=real",
+    "test:a11y": "playwright test tests/a11y --project=chromium",
+    "test:visual": "playwright test tests/visual --project=chromium",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:content": "node scripts/check-content.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router": "^7.18.7",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "lighthouse": "^13.6.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

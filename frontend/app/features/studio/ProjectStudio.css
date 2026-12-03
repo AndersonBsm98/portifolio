@@ -1,0 +1,11 @@
+/* Página do projeto no estúdio. */
+.studio__anchor {
+  min-width: 0;
+}
+.studio__anchor:focus {
+  outline: none;
+}
+.studio__anchor:focus-visible > * {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

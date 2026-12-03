@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "work",
+    "period": "set. 2025 — atual",
+    "title": "Engenheiro de Dados",
+    "organization": "INFO4",
+    "summary": "Atuação atual como Engenheiro de Dados.",
+    "current": true
+  },
+  {
+    "kind": "education",
+    "period": "set. 2026 — cursando",
+    "title": "Engenharia de Software",
+    "organization": "UNOPAR",
+    "summary": "Graduação em andamento.",
+    "current": false
+  },
+  {
+    "kind": "education",
+    "period": "jan. 2025 — ago. 2025 · 8 meses",
+    "title": "Formação em tecnologia",
+    "organization": "Serratec — Parque Tecnológico da Região Serrana",
+    "location": "Petrópolis, RJ",
+    "summary": "Início da trajetória profissional na área de tecnologia.",
+    "current": false
+  },
+  {
+    "kind": "education",
+    "period": "Em andamento",
+    "title": "Inglês",
+    "organization": "Curso de idioma",
+    "summary": "Nível básico a intermediário. Maior facilidade em leitura e escrita; conversação em desenvolvimento.",
+    "current": false
+  }
+]

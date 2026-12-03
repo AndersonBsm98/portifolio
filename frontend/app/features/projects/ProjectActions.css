@@ -1,0 +1,38 @@
+/* Barra de ações do projeto (cabeçalho). Empilha em telas estreitas sem rolagem horizontal. */
+.pactions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  margin-left: auto;
+}
+.pactions__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.pactions__hint {
+  text-align: right;
+}
+@media (max-width: 860px) {
+  .pactions {
+    align-items: stretch;
+    width: 100%;
+    margin-left: 0;
+  }
+  .pactions__row {
+    justify-content: flex-start;
+  }
+  .pactions__hint {
+    text-align: left;
+  }
+}
+@media (max-width: 420px) {
+  .pactions__row {
+    flex-direction: column;
+  }
+  .pactions__row .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,27 @@
+/* .links e .linkrow do protótipo (Sobre e Contato). */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+.linkrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  border: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+.linkrow:hover {
+  border-color: var(--border-strong);
+}
+.linkrow__t {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

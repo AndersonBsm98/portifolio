@@ -1,0 +1,19 @@
+/* .proj do protótipo: duas colunas (1,15fr/1fr), uma abaixo de 1200 px. */
+.proj {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 32px;
+}
+.proj > .col {
+  min-width: 0;
+}
+.proj__sktitle {
+  margin: 14px 0 12px;
+}
+@media (max-width: 1200px) {
+  .proj {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

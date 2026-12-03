@@ -1,0 +1,8 @@
+[
+  { "icon": "layers", "label": "Engenharia e modelagem de dados" },
+  { "icon": "database", "label": "Bancos de dados" },
+  { "icon": "cloud", "label": "Cloud Computing — Azure" },
+  { "icon": "network", "label": "Arquitetura de software" },
+  { "icon": "check", "label": "Qualidade e testes de software" },
+  { "icon": "bar", "label": "Escalabilidade de soluções" }
+]

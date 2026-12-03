@@ -1,0 +1,28 @@
+/* .grid3 do protótipo: 3 → 2 colunas em 1200 px → 1 em 860 px. */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+@media (max-width: 1200px) {
+  .grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .grid3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Estados vazio e de erro (derivados do .upload--empty do protótipo). */
+.gridstate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 48px 24px;
+}
+.gridstate .body {
+  max-width: 520px;
+}

@@ -1,0 +1,6 @@
+/* .sk do protótipo (bloco de carregamento). */
+.sk {
+  height: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-overlay);
+}

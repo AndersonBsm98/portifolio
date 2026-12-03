@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8.3
+# google-genai (Gemini) agora está em requirements.txt (feature 006)

@@ -1,0 +1,11 @@
+/* Painel "Especificação técnica" (largura total abaixo de .proj). */
+.techspec {
+  margin-top: 32px;
+  min-width: 0;
+}
+.techspec__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}

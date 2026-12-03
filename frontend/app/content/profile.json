@@ -1,0 +1,21 @@
+{
+  "name": "Anderson Martins",
+  "fullName": "Anderson Barros dos Santos Martins",
+  "shortName": "Anderson M.",
+  "firstName": "Anderson",
+  "role": "Engenheiro de Dados • Engenheiro de Software",
+  "sidebarRole": "Data Engineer",
+  "heroLead": "Uno engenharia de dados e engenharia de software para arquitetar soluções escaláveis, construir pipelines eficientes e transformar desafios de negócio em tecnologia, com foco em qualidade e boas práticas.",
+  "age": 28,
+  "city": "Rio de Janeiro, RJ",
+  "photo": {
+    "src": "/avatar.webp",
+    "width": 352,
+    "height": 352,
+    "alt": "Foto de Anderson Martins"
+  },
+  "cv": {
+    "src": "/curriculo.pdf",
+    "fileName": "Anderson-Martins-Curriculo.pdf"
+  }
+}

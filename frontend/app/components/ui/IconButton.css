@@ -1,0 +1,16 @@
+/* .iconbtn do protótipo (botão só com ícone: fechar, sair, menu). */
+.iconbtn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.iconbtn:hover {
+  background: var(--surface-overlay);
+  color: var(--ink);
+}

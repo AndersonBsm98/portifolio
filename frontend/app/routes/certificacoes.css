@@ -1,0 +1,11 @@
+/* Data de emissão ("jul. 2026") em linha própria, sem quebrar entre mês e ano. */
+.cert-date {
+  display: block;
+  white-space: nowrap;
+}
+/* Ações do proprietário à direita do ícone do card. */
+.cert-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}

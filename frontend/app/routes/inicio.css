@@ -1,0 +1,121 @@
+/* Início do protótipo: .hero, .hero__img, .hero__text, .hero__btns, .comp, .sec-head. */
+.hero {
+  position: relative;
+  min-height: 420px;
+}
+.hero__img {
+  position: absolute;
+  top: -56px;
+  right: -44px;
+  width: 44%;
+  height: 480px;
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  animation: fade 0.5s 0.08s both;
+}
+.hero__img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.hero__img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, var(--bg) 100%);
+}
+.hero__text {
+  position: relative;
+  max-width: 620px;
+  padding-top: 2px;
+}
+/* Título em duas linhas equilibradas: com o U+00A0 antes do "•" (research R6), a quebra cai
+   depois do "•" e a segunda linha começa em "Engenheiro de Software". */
+.hero__text .hero-role {
+  text-wrap: balance;
+}
+.hero__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.comp {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 24px;
+  margin-top: 24px;
+}
+.comp__item {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 4px 32px;
+  font: 400 16px/22px var(--font-sans);
+  border-left: 1px solid var(--border);
+}
+.comp__item:nth-child(3n + 1) {
+  padding-left: 0;
+  border-left: 0;
+}
+.comp__item .ic {
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Descrição do hero em até 3 linhas acima de 1200 px (research R5): só a largura muda;
+   fonte, tamanho e altura de linha seguem os de .lead em base.css. */
+@media (min-width: 1201px) {
+  .hero__text,
+  .hero__text .lead {
+    max-width: 700px;
+  }
+}
+@media (max-width: 1200px) {
+  .hero__img {
+    width: 38%;
+  }
+}
+@media (max-width: 1024px) {
+  .comp {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 24px;
+  }
+  .comp__item {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 860px) {
+  .hero {
+    min-height: 0;
+  }
+  .hero__img {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    height: 200px;
+    margin: -24px -16px 24px;
+    clip-path: none;
+  }
+  .hero__btns {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero__btns .btn {
+    width: 100%;
+  }
+  .comp {
+    grid-template-columns: 1fr;
+  }
+}

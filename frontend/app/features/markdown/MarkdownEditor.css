@@ -1,0 +1,46 @@
+/* Editor de Markdown com abas (mesma linguagem dos chips e campos do protótipo). */
+.mdedit__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mdedit__tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-card);
+}
+.mdedit__tab {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font: 500 13px/18px var(--font-sans);
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.mdedit__tab.is-on {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.mdedit__notice {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-card);
+  color: var(--ink-muted);
+  font: 400 14px/20px var(--font-sans);
+}
+.mdedit__area {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+}
+.mdedit__preview {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  min-height: 220px;
+}

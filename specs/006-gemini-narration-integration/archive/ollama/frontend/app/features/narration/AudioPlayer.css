@@ -1,0 +1,42 @@
+/* Player de áudio da apresentação (controles próprios com tokens). */
+.aplayer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--spark-soft);
+  border: 1px solid var(--spark);
+}
+.aplayer__toggle {
+  background: var(--spark);
+  color: var(--on-spark);
+}
+.aplayer__toggle:hover {
+  background: var(--spark);
+  color: var(--on-spark);
+  opacity: 0.9;
+}
+.aplayer__toggle .ic {
+  fill: currentColor;
+}
+.aplayer__range {
+  accent-color: var(--spark);
+  cursor: pointer;
+  min-width: 0;
+}
+.aplayer__range:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.aplayer__seek {
+  flex: 1 1 140px;
+}
+.aplayer__volume {
+  flex: 0 1 80px;
+  width: 80px;
+}
+.aplayer__time {
+  white-space: nowrap;
+}

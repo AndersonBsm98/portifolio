@@ -1,0 +1,68 @@
+/* .pcard do protótipo (cards de projeto e de certificação) e .pcard--new (US4). */
+.pcard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px 30px;
+  transition:
+    border-color 0.15s,
+    transform 0.15s,
+    box-shadow 0.2s;
+  text-align: left;
+  min-width: 0;
+}
+a.pcard:hover,
+button.pcard:hover {
+  border-color: var(--ink-subtle);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+.pcard__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+.pcard__icon {
+  color: var(--accent-text);
+}
+.pcard__ext {
+  margin-left: auto;
+  color: var(--ink-muted);
+}
+.pcard .chips {
+  margin-top: 16px;
+}
+.pcard .seclink {
+  margin-top: 12px;
+}
+.pcard .card-title,
+.pcard .body {
+  overflow-wrap: anywhere;
+}
+.pcard--new {
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  color: var(--accent-text);
+  cursor: pointer;
+  min-height: 220px;
+  text-align: center;
+}
+.pcard--new .card-title {
+  color: var(--ink);
+}
+/* Esqueleto: mesma altura do card com título, duas linhas e chips. */
+.pcard--skeleton {
+  min-height: 220px;
+}
+.pcard__skchips {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}

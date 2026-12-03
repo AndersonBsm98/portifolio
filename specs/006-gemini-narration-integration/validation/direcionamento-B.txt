@@ -1,0 +1,12 @@
+Apresente o Midas Park como uma solução de gestão operacional e financeira para estacionamentos.
+Explique o fluxo completo: login do funcionário, registro de entrada do veículo, acompanhamento do pátio e saída com cálculo do valor.
+Destaque que o histórico permite consultar as movimentações por período, com placa, valor e forma de pagamento.
+Mencione que o objetivo é reduzir controles manuais e dar visibilidade do faturamento ao gestor.
+Não cite tecnologias que não aparecem no vídeo.
+
+## Itens a verificar
+- controles manuais
+- faturamento
+- forma de pagamento
+- entrada
+- gestor

@@ -1,0 +1,18 @@
+/* `.main` do protótipo e seu breakpoint. */
+.main {
+  position: relative;
+  margin-left: 246px;
+  max-width: 1354px;
+  padding: 56px 44px 64px 68px;
+  overflow-x: clip;
+}
+/* Recebe o foco a cada navegação (FR-004); o foco programático não mostra anel. */
+.main:focus {
+  outline: none;
+}
+@media (max-width: 860px) {
+  .main {
+    margin-left: 0;
+    padding: 24px 16px 48px;
+  }
+}

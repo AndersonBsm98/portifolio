@@ -1,0 +1,66 @@
+/* .field, .input, .hint, .is-err e .promptbox do protótipo. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 400 15px/22px var(--font-sans);
+  resize: vertical;
+}
+.input::placeholder {
+  color: var(--ink-subtle);
+}
+.input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 13px/18px var(--font-sans);
+  color: var(--ink-subtle);
+}
+.hint.err {
+  color: var(--danger);
+}
+.is-err .input {
+  border-color: var(--danger);
+}
+/* derivada: linha de dicas com contador à direita */
+.field__foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.field__count {
+  margin-left: auto;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+.field__count.err {
+  color: var(--danger);
+}
+.promptbox {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field__hints {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

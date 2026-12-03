@@ -1,0 +1,50 @@
+/* .toast do protótipo (pílula inferior central) + variantes de erro e aviso. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-card);
+  font: 500 14px/20px var(--font-sans);
+  box-shadow: var(--shadow-card-hover);
+  max-width: calc(100vw - 32px);
+  animation: fade 0.15s both;
+}
+.toast .toast__icon {
+  color: var(--success);
+}
+.toast--error .toast__icon {
+  color: var(--danger);
+}
+.toast--warning .toast__icon {
+  color: var(--warning);
+}
+/* derivada: toast com ação (fica até ser dispensado ou usado) */
+.toast--action {
+  padding-right: 6px;
+}
+.toast__action {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--accent-text);
+  font: 500 14px/20px var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.toast__action:hover {
+  background: var(--surface-raised);
+}
+.toast .iconbtn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+}

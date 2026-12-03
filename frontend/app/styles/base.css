@@ -1,0 +1,212 @@
+/*
+ * Base do Nocturne: reset, foco, utilitários, escala tipográfica, entrada `reveal`, keyframes,
+ * divisor e redução de movimento — portados de frontendRef/nocturne-prototipo-v2.html.
+ * Valores de cor/raio/sombra/fonte só por var(--*) (tokens.css).
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+}
+ol,
+ul {
+  list-style: none;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* utilitários */
+.ic {
+  flex: none;
+  display: block;
+}
+.accent {
+  color: var(--accent-text);
+}
+.muted {
+  color: var(--ink-muted);
+}
+.subtle {
+  color: var(--ink-subtle);
+}
+.center {
+  text-align: center;
+}
+/* Texto só para leitores de tela (rótulos de estado sem texto visível). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* escala tipográfica */
+.mono {
+  font: 450 12px/18px var(--font-mono);
+}
+.label {
+  font: 500 14px/20px var(--font-sans);
+}
+.body {
+  font: 400 15px/23px var(--font-sans);
+}
+.body-lg {
+  font: 400 17px/27px var(--font-sans);
+}
+.overline {
+  font: 400 13px/16px var(--font-sans);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.overline-sm {
+  font: 500 11px/16px var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero-name {
+  font: 600 64px/70px var(--font-sans);
+  letter-spacing: -0.02em;
+  margin-top: 24px;
+}
+.hero-role {
+  font: 500 36px/44px var(--font-sans);
+  color: var(--accent-text);
+}
+.hero-bar {
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: var(--radius-bar);
+  background: var(--accent);
+  margin-top: 20px;
+}
+.lead {
+  font: 300 20px/30px var(--font-sans);
+  color: var(--ink-muted);
+  max-width: 580px;
+  margin-top: 28px;
+}
+.page-title {
+  font: 600 40px/48px var(--font-sans);
+  letter-spacing: -0.015em;
+}
+.section-title {
+  font: 600 22px/28px var(--font-sans);
+}
+.section-title.sm {
+  font-size: 17px;
+  line-height: 24px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font: 600 19px/26px var(--font-sans);
+}
+
+/* entrada e animações */
+.reveal {
+  animation: fade 0.4s both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    height: 20%;
+    opacity: 0.5;
+  }
+  50% {
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+/* divisor */
+.div {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 40px 0 32px;
+}
+
+/*
+ * Breakpoints do protótipo. Em 1200px e 1024px o protótipo só tem regras de componentes
+ * (grade, hero, competências, Sobre), que ficam no .css de cada componente; aqui ficam as
+ * regras globais da escala tipográfica.
+ */
+@media (max-width: 1200px) {
+  /* sem regras globais */
+}
+@media (max-width: 1024px) {
+  /* sem regras globais */
+}
+@media (max-width: 860px) {
+  .hero-name {
+    font-size: 40px;
+    line-height: 46px;
+    margin-top: 16px;
+  }
+  .hero-role {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .lead {
+    font-size: 17px;
+    line-height: 27px;
+  }
+  .page-title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

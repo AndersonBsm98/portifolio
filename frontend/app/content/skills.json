@@ -1,0 +1,12 @@
+[
+  { "name": "Linguagens de programação", "items": ["Python", "SQL", "Java"] },
+  { "name": "Orquestração e transformação de dados", "items": ["Databricks", "Apache Airflow"] },
+  { "name": "Business Intelligence e visualização de dados", "items": ["Power BI", "Tableau"] },
+  { "name": "Cloud Computing", "items": ["Microsoft Azure", "Amazon Web Services (AWS)"] },
+  { "name": "Processamento de dados", "items": ["Apache Spark"] },
+  { "name": "Bancos de dados", "items": ["PostgreSQL", "SQLite"] },
+  {
+    "name": "Engenharia de software",
+    "items": ["Arquitetura de software", "Boas práticas de desenvolvimento", "Testes de software", "Escalabilidade"]
+  }
+]

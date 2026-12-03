@@ -1,0 +1,9 @@
+{
+  "title": "Vamos conversar",
+  "lead": "Projetos, vagas ou uma troca de ideia sobre dados.",
+  "channels": [
+    { "kind": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/andersonbsmartins/" },
+    { "kind": "github", "label": "GitHub", "url": "https://github.com/AndersonBsm98" },
+    { "kind": "email", "label": "E-mail", "url": "mailto:andersonmxrtins@gmail.com" }
+  ]
+}

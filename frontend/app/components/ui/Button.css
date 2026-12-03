@@ -1,0 +1,82 @@
+/* .btn do protótipo + variantes derivadas danger e spark (plan.md §2). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font: 500 17px/1 var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.2s,
+    transform 0.05s;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.btn--sm {
+  height: 38px;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 14px;
+}
+.btn--block {
+  width: 100%;
+}
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: var(--shadow-glow);
+}
+.btn--outline {
+  background: transparent;
+  border-color: var(--border-card);
+  color: var(--ink);
+}
+.btn--outline:hover {
+  border-color: var(--ink-subtle);
+  background: var(--surface);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  height: 36px;
+  padding: 0 14px;
+}
+.btn--ghost:hover {
+  background: var(--surface-overlay);
+  color: var(--ink);
+}
+/* derivada: ação destrutiva (Excluir) */
+.btn--danger {
+  background: transparent;
+  color: var(--danger);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--surface-overlay);
+}
+/* derivada: "Narrar projeto com IA" — primário com o raio dourado */
+.btn--spark .ic {
+  color: var(--spark);
+}
+.spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}

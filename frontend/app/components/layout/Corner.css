@@ -1,0 +1,47 @@
+/* .corner, .glass e .userpill do protótipo. */
+.corner {
+  position: absolute;
+  top: 20px;
+  right: 44px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.glass {
+  background: var(--bg-glass) !important;
+  backdrop-filter: blur(8px);
+}
+.userpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-card);
+  background: var(--bg-pill);
+  backdrop-filter: blur(8px);
+  font: 500 14px/20px var(--font-sans);
+}
+.userpill img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media (max-width: 860px) {
+  .corner {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    z-index: 25;
+  }
+  .corner .btn--ghost span {
+    display: none;
+  }
+  .userpill {
+    font-size: 0;
+    padding: 2px;
+    gap: 0;
+  }
+}
